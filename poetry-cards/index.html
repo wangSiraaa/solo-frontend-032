@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<title>社区读诗卡 · 合成外借台</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#23211d;--mut:#6f6a5f;--line:#d8d2c4;--acc:#8a4b2f;--ok:#2e6b46;--warn:#9a6b16;--bad:#94342b;--card:#fffdf7;--rev:#f0ece1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans CJK SC","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+header{padding:18px 22px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+h1{font-size:18px;margin:0;flex:1 1 260px}
+h1 small{color:var(--mut);font-weight:400;margin-inline-start:8px}
+button{font:inherit;border:1px solid var(--acc);background:var(--card);color:var(--acc);padding:6px 12px;border-radius:6px;cursor:pointer}
+button:disabled{opacity:.42;cursor:not-allowed;border-color:#b9b2a4;color:#8c867a}
+button.primary{background:var(--acc);color:#fff}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button.ghost{border-color:var(--line);color:var(--mut)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#loadStatus{font-size:12px;color:var(--mut)}
+main{padding:18px 22px;max-width:1180px;margin:0 auto}
+nav.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+nav.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pcard h3{margin:0;font-size:15px}
+.pcard .meta{color:var(--mut);font-size:12px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.badge.released{background:#e7f2ea;color:var(--ok);border-color:#b9d8c4}
+.badge.readable{background:#fdf4e2;color:var(--warn);border-color:#e6d3a4}
+.badge.review{background:#f3eeee;color:var(--bad);border-color:#ddc6c3}
+.badge.withdrawn{background:#eceae4;color:#555}
+.badge.rtl{background:#eaf0f6;border-color:#c3d2e0;color:#35556f}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top;font-size:13px}
+th{background:var(--rev);position:sticky;top:0}
+.coach{background:var(--rev);border-inline-start:3px solid var(--warn);padding:6px 8px;font-size:12px;color:#5d4a2c}
+.unverified{color:var(--bad);font-weight:700}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;width:min(880px,94vw);max-height:90vh;background:var(--bg)}
+dialog::backdrop{background:rgba(30,28,24,.45)}
+.dlg-head{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:10px;align-items:center;position:sticky;top:0}
+.dlg-head h2{font-size:16px;margin:0;flex:1}
+.dlg-body{padding:16px 18px;overflow:auto}
+.verrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.script{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:2.1;white-space:pre-wrap;word-break:break-word}
+.script.rtl,[dir="rtl"]{text-align:start}
+.lockbar{font-family:ui-monospace,monospace;font-size:12px;background:#23211d;color:#e8e2d4;padding:8px 12px;border-radius:8px;margin:10px 0;word-break:break-all}
+.hash{font-family:ui-monospace,monospace;font-size:12px;color:var(--mut);word-break:break-all}
+.poster{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+figure{margin:12px 0}
+figcaption{font-size:12px;color:var(--mut)}
+textarea{width:100%;min-height:120px;font-family:ui-monospace,monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:10px}
+.receipt{background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;white-space:pre-wrap}
+.toast{position:fixed;inset-inline-end:18px;bottom:18px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .25s;max-width:70vw}
+.toast.show{opacity:1}
+.legend{font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:13px;margin:8px 0}
+.kv b{color:var(--mut);font-weight:600}
+.pill{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.muted{color:var(--mut)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#handoffResult[hidden],#detailModal[hidden],main[hidden]{display:none}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filterbar select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i18n="appTitle">社区读诗卡 · 合成外借台<small data-i18n="appSub">重音 · 断句 · 文末注原样外借，练声说明只到审核席</small></h1>
+  <div class="langs" role="group" data-i18n-title="uiLang">
+    <button data-lang="zh-CN" aria-pressed="true">中文</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+    <button data-lang="ar" aria-pressed="false">العربية</button>
+  </div>
+  <div>
+    <button id="openBox" class="primary" data-i18n="openBox">打开诗卡盒（加载读音资料）</button>
+    <span id="loadStatus" data-i18n="loadIdle">资料未加载：台口按键暂不可用</span>
+  </div>
+</header>
+<main id="app" hidden>
+  <div class="legend" data-i18n="legend">标记约定：重音 「」 / ‹…› / 〈…〉；短顿 ｜ 或 |；长停 ‖ 或 ||；换行为自然句读。演出稿仅含诗行、重音断句与文末注，练声说明永不外借。</div>
+  <nav class="tabs" role="tablist">
+    <button id="tabShelf" aria-selected="true" data-i18n="tabShelf">诗卡架</button>
+    <button id="tabReview" aria-selected="false" data-i18n="tabReview">审核席（含练声说明）</button>
+    <button id="tabHandoff" aria-selected="false" data-i18n="tabHandoff">台口接班 · 凭据核验</button>
+  </nav>
+
+  <section id="viewShelf">
+    <div class="filterbar">
+      <label data-i18n="filterStatus">状态筛选</label>
+      <select id="statusFilter">
+        <option value="all" data-i18n="all">全部</option>
+        <option value="released" data-i18n="stReleased">可取正式稿</option>
+        <option value="readable" data-i18n="stReadable">可读</option>
+        <option value="review" data-i18n="stReview">仅审核</option>
+      </select>
+      <label data-i18n="filterDir">方向</label>
+      <select id="dirFilter">
+        <option value="all" data-i18n="all">全部</option>
+        <option value="ltr">LTR →</option>
+        <option value="rtl">RTL ←</option>
+        <option value="mix" data-i18n="dirMix">混排</option>
+      </select>
+      <span class="muted" id="shelfCount"></span>
+    </div>
+    <div class="grid" id="shelf"></div>
+  </section>
+
+  <section id="viewReview" hidden>
+    <div class="filterbar">
+      <button id="resetState" class="ghost" data-i18n="resetState">重置审批与领取记录</button>
+      <span class="muted" id="reviewCount"></span>
+    </div>
+    <table>
+      <thead><tr>
+        <th data-i18n="colRecord">合成记录</th><th data-i18n="colState">状态</th>
+        <th data-i18n="colRare">生僻词读音</th><th data-i18n="colCoach">练声说明（仅审核席）</th><th data-i18n="colActions">审批操作</th>
+      </tr></thead>
+      <tbody id="reviewBody"></tbody>
+    </table>
+  </section>
+
+  <section id="viewHandoff" hidden>
+    <p class="muted" data-i18n="handoffHint">接班台口粘贴领取凭据，系统按快照重算哈希并验签，即使该版已撤也能核回当时版本。</p>
+    <textarea id="handoffInput" placeholder="PCP1|PC001|v1|sha256:..."></textarea>
+    <div class="actions"><button id="handoffBtn" class="primary" data-i18n="verifyBtn">核验凭据并调出当时读稿</button></div>
+    <div id="handoffResult" hidden></div>
+  </section>
+</main>
+
+<dialog id="detailModal" aria-label="card detail">
+  <div class="dlg-head">
+    <h2 id="dlgTitle"></h2>
+    <button id="dlgClose" class="ghost" data-i18n="close">关闭</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+/* ========== 本地化（仅界面外壳；诗稿与读音字节不随语言切换而变） ========== */
+const I18N = {
+  'zh-CN':{appTitle:'社区读诗卡 · 合成外借台',appSub:'重音 · 断句 · 文末注原样外借，练声说明只到审核席',
+    openBox:'打开诗卡盒（加载读音资料）',loadIdle:'资料未加载：台口按键暂不可用',loadDone:'读音资料已加载，台口按键可用',
+    legend:'标记约定：重音 「」 / ‹…› / 〈…〉；短顿 ｜ 或 |；长停 ‖ 或 ||；换行为自然句读。演出稿仅含诗行、重音断句与文末注，练声说明永不外借。',
+    tabShelf:'诗卡架',tabReview:'审核席（含练声说明）',tabHandoff:'台口接班 · 凭据核验',
+    filterStatus:'状态筛选',filterDir:'方向',all:'全部',
+    stReleased:'可取正式稿',stReadable:'可读',stReview:'仅审核',stWithdrawn:'已撤版',
+    resetState:'重置审批与领取记录',colRecord:'合成记录',colState:'状态',colRare:'生僻词读音',colCoach:'练声说明（仅审核席）',colActions:'审批操作',
+    handoffHint:'接班台口粘贴领取凭据，系统按快照重算哈希并验签，即使该版已撤也能核回当时版本。',
+    verifyBtn:'核验凭据并调出当时读稿',close:'关闭',
+    approveReadable:'核准可读',approveReleased:'核准可取正式稿',withdraw:'撤版',
+    open:'开卡',preview:'预览读稿',pickup:'领取正式稿',copyScript:'复制演出稿（纯文本）',download:'下载附件 .txt',
+    lockedTo:'本次预览已锁定',notReleased:'仅可取正式稿状态能领取',reviewNoPreview:'仅审核记录不能在诗卡架预览',
+    copied:'已复制纯文本演出稿（无练声信息）',receiptTitle:'领取凭据（请转交接班台口）',copyReceipt:'复制凭据',
+    pickupDone:'已生成领取凭据并写入不可改台账',handoffOk:'凭据核验通过',handoffBad:'凭据核验失败',
+    unverified:'未核读音 · 不进演出稿',verified:'已核',sameText:'同文异调',posterCaption:'图：诗卡封面海报（纯文本图片说明）',
+    seq:'第几次领取',time:'领取时间',stateThen:'当时状态',hashNow:'快照重算哈希',sig:'签名',snapshot:'当时读稿快照',
+    resetDone:'已重置审批状态覆盖与领取台账',dirMix:'多语混排'},
+  en:{appTitle:'Community Poetry Cards · Lending Desk',appSub:'Stress, pauses and end notes lent verbatim; coaching stays at the review desk',
+    openBox:'Open the card box (load pronunciation data)',loadIdle:'Data not loaded: stage buttons disabled',loadDone:'Pronunciation data loaded; stage buttons enabled',
+    legend:'Marks: stress 「」 / ‹…› / 〈…〉; short pause ｜ or |; long pause ‖ or ||; line break = natural cadence. Performance scripts contain only lines, marks and end notes — coaching never leaves the review desk.',
+    tabShelf:'Card shelf',tabReview:'Review desk (coaching included)',tabHandoff:'Stage handoff · receipt verification',
+    filterStatus:'Status',filterDir:'Direction',all:'All',
+    stReleased:'Released for pickup',stReadable:'Readable',stReview:'Review only',stWithdrawn:'Withdrawn',
+    resetState:'Reset approvals and pickup ledger',colRecord:'Synthesis record',colState:'State',colRare:'Rare-word reading',colCoach:'Vocal coaching (review desk only)',colActions:'Approval',
+    handoffHint:'Paste a pickup receipt at handoff; the desk re-hashes the snapshot and verifies the signature — withdrawn versions are still verifiable.',
+    verifyBtn:'Verify receipt and restore script',close:'Close',
+    approveReadable:'Approve readable',approveReleased:'Approve for pickup',withdraw:'Withdraw',
+    open:'Open card',preview:'Preview script',pickup:'Pick up official script',copyScript:'Copy plain-text script',download:'Download .txt attachment',
+    lockedTo:'Preview locked to',notReleased:'Only released records can be picked up',reviewNoPreview:'Review-only records cannot be previewed on the shelf',
+    copied:'Plain-text script copied (no coaching)',receiptTitle:'Pickup receipt (pass to handoff desk)',copyReceipt:'Copy receipt',
+    pickupDone:'Receipt issued and appended to the immutable ledger',handoffOk:'Receipt verified',handoffBad:'Receipt verification failed',
+    unverified:'Unverified reading · excluded from script',verified:'Verified',sameText:'Same text, different tone',posterCaption:'Image: card cover poster (plain-text alt)',
+    seq:'Pickup sequence',time:'Pickup time',stateThen:'State then',hashNow:'Re-hashed snapshot',sig:'Signature',snapshot:'Script snapshot then',
+    resetDone:'Approval overrides and ledger cleared',dirMix:'Mixed directions'},
+  ar:{appTitle:'بطاقات الشعر المجتمعية · مكتب الإعارة',appSub:'تُعار التشديدات والوقفات وملاحظة النهاية كما هي، وتبقى التدريبات الصوتية في قسم المراجعة',
+    openBox:'افتح صندوق البطاقات (تحميل بيانات النطق)',loadIdle:'لم تُحمَّل البيانات: أزرار المنصة معطّلة',loadDone:'حُمِّلت بيانات النطق؛ أصبحت الأزرار متاحة',
+    legend:'الرموز: التشديد «…» أو 〈…〉؛ الوقفة القصيرة |؛ الوقفة الطويلة ||؛ فاصل السطر وقفة طبيعية. نص الأداء لا يحوي غير الأبيضات والرموز وملاحظة النهاية — التدريب الصوتي لا يغادر قسم المراجعة.',
+    tabShelf:'رف البطاقات',tabReview:'قسم المراجعة (فيه التدريب الصوتي)',tabHandoff:'تسلُّم المنصة · التحقق من الإيصال',
+    filterStatus:'الحالة',filterDir:'الاتجاه',all:'الكل',
+    stReleased:'متاح للاستلام الرسمي',stReadable:'قابل للقراءة',stReview:'مراجعة فقط',stWithdrawn:'مسحوب',
+    resetState:'تصفير الاعتمادات وسجل الاستلام',colRecord:'سجل التركيب',colState:'الحالة',colRare:'نطق الكلمة النادرة',colCoach:'تدريب صوتي (قسم المراجعة فقط)',colActions:'الاعتماد',
+    handoffHint:'ألصق إيصال الاستلام عند التسلُّم؛ يعيد المكتب حساب البصمة من اللقطة ويتحقق من التوقيع — النسخ المسحوبة تبقى قابلة للتحقق.',
+    verifyBtn:'تحقق من الإيصال واستعد النص',close:'إغلاق',
+    approveReadable:'اعتمد للقراءة',approveReleased:'اعتمد للاستلام',withdraw:'اسحب النسخة',
+    open:'افتح البطاقة',preview:'معاينة النص',pickup:'استلم النص الرسمي',copyScript:'انسخ النص الصرف',download:'تنزيل ملف .txt',
+    lockedTo:'المعاينة مقفلة على',notReleased:'الاستلام متاح للنسخ المعتمدة فقط',reviewNoPreview:'سجلات المراجعة فقط لا تُعاين من الرف',
+    copied:'نُسخ نص الأداء الصرف (بلا تدريب صوتي)',receiptTitle:'إيصال الاستلام (سلِّمه لمنصة التسلم)',copyReceipt:'انسخ الإيصال',
+    pickupDone:'أُصدر الإيصال وأُضيف إلى السجل غير القابل للتعديل',handoffOk:'تم التحقق من الإيصال',handoffBad:'فشل التحقق من الإيصال',
+    unverified:'نطق غير موثّق · مستبعَد من النص',verified:'موثّق',sameText:'نفس النص بنغمة مختلفة',posterCaption:'صورة: ملصق البطاقة (وصف نصي صرف)',
+    seq:'تسلسل الاستلام',time:'وقت الاستلام',stateThen:'الحالة وقتها',hashNow:'بصمة اللقطة المعاد حسابها',sig:'التوقيع',snapshot:'لقطة النص وقتها',
+    resetDone:'صُفِّرت تجاوزات الاعتماد وسجل الاستلام',dirMix:'اتجاهات مختلطة'}
+};
+const LANGDIR={ 'zh-CN':'ltr', en:'ltr', ar:'rtl' };
+let LANG='zh-CN';
+const t=(k)=> (I18N[LANG]&&I18N[LANG][k])||I18N['zh-CN'][k]||k;
+function applyI18n(){
+  document.documentElement.lang=LANG; document.documentElement.dir=LANGDIR[LANG];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(I18N[LANG][k]) el.textContent=I18N[LANG][k]; });
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{ LANG=b.dataset.lang; applyI18n(); if(STATE.cards) renderAll(); }));
+
+/* ========== 持久化：审批状态覆盖 + 不可改领取台账 ========== */
+const K_STATE='pc_state_overlay_v1', K_LEDGER='pc_ledger_v1', HMAC_KEY='pc-stage-hmac-2026';
+const store={ get(k,d){ try{return JSON.parse(localStorage.getItem(k))??d}catch{return d} }, set(k,v){ localStorage.setItem(k,JSON.stringify(v)); } };
+let overlay=store.get(K_STATE,{});           // { "PC001::v1": "released" }
+let ledger=store.get(K_LEDGER,[]);           // 只追加，撤版不删
+/* 多标签/接班台口同步：其他会话写入 localStorage 时刷新内存台账与审批覆盖 */
+window.addEventListener('storage',(e)=>{
+  if(e.key===K_LEDGER) ledger=store.get(K_LEDGER,[]);
+  if(e.key===K_STATE) overlay=store.get(K_STATE,{});
+});
+const STATE={ cards:null, lock:null, filter:{status:'all',dir:'all'} };
+
+/* ========== 密码学工具 ========== */
+const enc=new TextEncoder();
+async function sha256Hex(str){ const buf=await crypto.subtle.digest('SHA-256',enc.encode(str)); return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+async function hmacHex(str){
+  const key=await crypto.subtle.importKey('raw',enc.encode(HMAC_KEY),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const buf=await crypto.subtle.sign('HMAC',key,enc.encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
+}
+/* ========== 诗稿文本（演出稿唯一出口：诗行+重音断句+文末注，绝不含练声/未核读音） ========== */
+const lineText=(x)=>Array.isArray(x)?x[0]:x;
+const lineDir=(x,fallback)=>Array.isArray(x)?(x[1]||fallback):fallback;
+function perfText(card,ver){
+  const body=ver.sc.map(lineText).join('\n');
+  return body+'\n\n'+card.en;
+}
+function recState(cardId,verKey){ const k=cardId+'::'+verKey; return overlay[k]??null; }
+function effectiveState(card,verKey){ return recState(card.id,verKey)??card[verKey].st; }
+function cardBadge(card){
+  const sts=['v1','v2'].map(v=>effectiveState(card,v));
+  if(sts.includes('released')) return ['released','stReleased'];
+  if(sts.some(s=>s==='readable')) return ['readable','stReadable'];
+  if(sts.every(s=>s==='review'||s==='withdrawn')) return sts.every(s=>s==='withdrawn')?['withdrawn','stWithdrawn']:['review','stReview'];
+  return ['review','stReview'];
+}
+function cardDir(card){ if(card.dr==='mix')return 'mix'; return card.dr; }
+
+/* ========== 服务一：合成记录审批（审核席） ========== */
+const NEXT={ review:'readable', readable:'released' };
+function approve(cardId,verKey,to){ overlay[cardId+'::'+verKey]=to; store.set(K_STATE,overlay); renderAll(); toast(t('approveReadable')?`${cardId} ${verKey} → ${t('st'+to[0].toUpperCase()+to.slice(1))}`:''); }
+function withdraw(cardId,verKey){ overlay[cardId+'::'+verKey]='withdrawn'; store.set(K_STATE,overlay); renderAll(); toast(`${cardId} ${verKey} → ${t('stWithdrawn')}`); }
+
+/* ========== 服务二：领取（哈希锁版 + 签名凭据 + 台账） ========== */
+async function pickUp(card,verKey){
+  const st=effectiveState(card,verKey);
+  if(st!=='released'){ toast(t('notReleased')); return null; }
+  const ver=card[verKey], text=perfText(card,ver), hash=await sha256Hex(text);
+  if(STATE.lock && (STATE.lock.cardId!==card.id||STATE.lock.ver!==verKey||STATE.lock.hash!==hash)){
+    toast('lock mismatch'); return null; // 预览与领取必须锁同一重音断句
+  }
+  const seq=ledger.filter(e=>e.cardId===card.id&&e.ver===verKey).length+1;
+  const time=new Date().toISOString();
+  const prefix=['PCP1',card.id,verKey,'sha256:'+hash,time,seq,'released'].join('|');
+  const sig=await hmacHex(prefix);
+  const token=prefix+'|'+sig;
+  const entry={id:'R'+String(seq).padStart(2,'0')+'-'+hash.slice(0,6),cardId:card.id,ver:verKey,hash,time,seq,stateThen:'released',text,token};
+  ledger.push(entry); store.set(K_LEDGER,ledger);
+  toast(t('pickupDone'));
+  return {entry,token,text,hash};
+}
+
+/* ========== 服务三：接班读稿（旧凭据核当时版本，撤版亦可核） ========== */
+async function verifyReceipt(token){
+  const parts=token.trim().split('|');
+  if(parts.length!==8||parts[0]!=='PCP1'||!parts[3].startsWith('sha256:')) return {ok:false,reason:'format'};
+  const sig=parts[7], prefix=parts.slice(0,7).join('|');
+  const expect=await hmacHex(prefix);
+  const sigOk=sig===expect;
+  const [,cardId,ver,hashPart,time,seqStr,stateThen]=parts;
+  const hash=hashPart.slice(7);
+  const snap=ledger.find(e=>e.cardId===cardId&&e.ver===ver&&e.time===time&&e.seq===Number(seqStr));
+  let rehash=null, hashOk=false, text=null;
+  if(snap){ text=snap.text; rehash=await sha256Hex(snap.text); hashOk=(rehash===hash&&snap.hash===hash); }
+  const card=STATE.cards.find(c=>c.id===cardId);
+  const currentState=card?effectiveState(card,ver):null;
+  return {ok:sigOk&&hashOk&&!!snap,sigOk,hashOk,cardId,ver,time,seq:Number(seqStr),stateThen,currentState,hash,rehash,text,card};
+}
+
+/* ========== 渲染 ========== */
+const $=(s)=>document.querySelector(s);
+function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderShelf(){
+  const f=STATE.filter;
+  const list=STATE.cards.filter(c=>{
+    const bd=cardBadge(c)[0], dr=cardDir(c);
+    return (f.status==='all'||bd===f.status) && (f.dir==='all'||dr===f.dir);
+  });
+  $('#shelfCount').textContent=`${list.length} / ${STATE.cards.length}`;
+  $('#shelf').innerHTML=list.map(c=>{
+    const [bd,bk]=cardBadge(c), dr=cardDir(c);
+    const same=c.flag==='tone'?`<span class="badge">${t('sameText')}</span>`:'';
+    return `<div class="pcard">
+      <h3>${esc(c.id)} · ${esc(c.ti)}</h3>
+      <div class="meta">${esc(c.au)} · ${esc(c.lg.toUpperCase())}${dr==='rtl'?' · RTL':dr==='mix'?' · '+t('dirMix'):''}</div>
+      <div class="badges"><span class="badge ${bd}">${t(bk)}</span>${dr==='rtl'?'<span class="badge rtl">RTL</span>':''}${dr==='mix'?`<span class="badge rtl">${t('dirMix')}</span>`:''}${same}</div>
+      <div class="actions"><button class="primary" data-open="${esc(c.id)}">${t('open')}</button></div>
+    </div>`;
+  }).join('');
+  $('#shelf').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.open)));
+}
+
+function renderReview(){
+  const rows=[];
+  for(const c of STATE.cards) for(const vk of ['v1','v2']){
+    const v=c[vk], st=effectiveState(c,vk), rw=v.rw;
+    const rare=rw?`<span class="${rw[2]?'':'unverified'}">${esc(rw[0])} = ${esc(rw[1])}（${rw[2]?t('verified'):t('unverified')}）</span>`:'<span class="muted">—</span>';
+    let acts='';
+    if(st==='review') acts=`<button data-ap="${c.id}::${vk}::readable">${t('approveReadable')}</button>`;
+    else if(st==='readable') acts=`<button data-ap="${c.id}::${vk}::released" class="primary">${t('approveReleased')}</button>`;
+    else if(st==='released') acts=`<span class="badge released">${t('stReleased')}</span> <button data-wd="${c.id}::${vk}" class="danger">${t('withdraw')}</button>`;
+    else acts=`<span class="badge withdrawn">${t('stWithdrawn')}</span>`;
+    rows.push(`<tr><td><b>${c.id}</b> <span class="pill">${vk}</span><div class="muted">${esc(c.ti)}</div></td>
+      <td><span class="badge ${st}">${t('st'+st[0].toUpperCase()+st.slice(1))}</span></td>
+      <td>${rare}</td><td><div class="coach">${esc(v.co)}</div></td><td>${acts}</td></tr>`);
+  }
+  $('#reviewBody').innerHTML=rows.join('');
+  $('#reviewCount').textContent=`${rows.length} ${t('colRecord')}`;
+  $('#reviewBody').querySelectorAll('[data-ap]').forEach(b=>b.addEventListener('click',()=>{const[id,k,to]=b.dataset.ap.split('::');approve(id,k,to);}));
+  $('#reviewBody').querySelectorAll('[data-wd]').forEach(b=>b.addEventListener('click',()=>{const[id,k]=b.dataset.wd.split('::');withdraw(id,k);}));
+}
+
+function scriptHtml(card,ver){
+  const base=card.dr==='rtl'?'rtl':'ltr';
+  return ver.sc.map(x=>{
+    const d=lineDir(x,base), txt=esc(lineText(x));
+    return `<div dir="${d}" style="direction:${d}" class="vline">${txt}</div>`;
+  }).join('')+`<div dir="${base}" class="muted" style="margin-top:10px;white-space:pre-wrap">${esc(card.en)}</div>`;
+}
+function posterAlt(card){ return `图片说明（纯文本）：${card.id} 诗卡《${card.ti}》封面海报，纯色背景上的标题与作者文字排版，不含读音标注、重音断句或练声信息。`; }
+function makePoster(card){
+  const cv=document.createElement('canvas'); cv.width=320; cv.height=180;
+  const g=cv.getContext('2d');
+  g.fillStyle='#efe8d8'; g.fillRect(0,0,320,180);
+  g.fillStyle='#8a4b2f'; g.font='bold 22px sans-serif'; g.fillText(card.id,20,46);
+  g.fillStyle='#23211d'; g.font='18px sans-serif';
+  const title=card.ti.length>14?card.ti.slice(0,14)+'…':card.ti;
+  g.fillText(title,20,92); g.font='13px sans-serif'; g.fillStyle='#6f6a5f'; g.fillText(card.au,20,122);
+  g.strokeStyle='#c9bfa9'; g.strokeRect(10,10,300,160);
+  return cv.toDataURL('image/png');
+}
+
+async function openDetail(id){
+  const card=STATE.cards.find(c=>c.id===id); if(!card)return;
+  $('#dlgTitle').textContent=`${card.id} · ${card.ti} — ${card.au}`;
+  const base=card.dr==='rtl'?'rtl':'ltr';
+  const blocks=[];
+  for(const vk of ['v1','v2']){
+    const v=card[vk], st=effectiveState(card,vk);
+    const hash=await sha256Hex(perfText(card,v));
+    const rw=v.rw?`<div class="kv"><b>${t('colRare')}</b><span class="${v.rw[2]?'':'unverified'}">${esc(v.rw[0])} = ${esc(v.rw[1])}（${v.rw[2]?t('verified'):t('unverified')}）</span></div>`:'';
+    blocks.push(`<div class="verrow">
+        <span class="pill">${vk}</span><span class="badge ${st}">${t('st'+st[0].toUpperCase()+st.slice(1))}</span>
+        <button data-pv="${vk}" ${st==='review'||st==='withdrawn'?'disabled':''}>${t('preview')}</button>
+        <button data-pk="${vk}" class="primary" ${st!=='released'?'disabled':''}>${t('pickup')}</button>
+      </div>
+      <div id="pv-${vk}" hidden>
+        ${rw}
+        <div class="script" dir="${base}">${scriptHtml(card,v)}</div>
+        <div class="hash">sha256:${hash}</div>
+        <div class="actions">
+          <button data-cp="${vk}">${t('copyScript')}</button>
+          <button data-dl="${vk}">${t('download')}</button>
+        </div>
+      </div>`);
+  }
+  $('#dlgBody').innerHTML=`
+    <figure><img class="poster" id="posterImg" alt="${esc(posterAlt(card))}"><figcaption>${t('posterCaption')}</figcaption></figure>
+    <div id="lockBar" class="lockbar" hidden></div>
+    <div id="receiptBox"></div>
+    ${blocks.join('')}`;
+  $('#posterImg').src=makePoster(card);
+  const dlg=$('#detailModal'); dlg.showModal();
+  dlg.querySelectorAll('[data-pv]').forEach(b=>b.addEventListener('click',()=>lockPreview(card,b.dataset.pv)));
+  dlg.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',async()=>{
+    const r=await pickUp(card,b.dataset.pk); if(!r)return;
+    $('#receiptBox').innerHTML=`<h4>${t('receiptTitle')}</h4><div class="receipt">${esc(r.token)}</div>
+      <div class="actions"><button data-cpr>${t('copyReceipt')}</button><button data-cps="${b.dataset.pk}">${t('copyScript')}</button></div>`;
+    dlg.querySelector('[data-cpr]').addEventListener('click',()=>navigator.clipboard.writeText(r.token).then(()=>toast('receipt copied')));
+    dlg.querySelector('[data-cps]').addEventListener('click',()=>navigator.clipboard.writeText(r.text).then(()=>toast(t('copied'))));
+  }));
+  dlg.querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',()=>{
+    const v=card[b.dataset.cp]; navigator.clipboard.writeText(perfText(card,v)).then(()=>toast(t('copied')));
+  }));
+  dlg.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',()=>{
+    const vk=b.dataset.dl, v=card[vk], blob=new Blob([perfText(card,v)],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${card.id}-${vk}.txt`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  }));
+}
+async function lockPreview(card,vk){
+  const ver=card[vk], hash=await sha256Hex(perfText(card,ver));
+  STATE.lock={cardId:card.id,ver:vk,hash};
+  const dlg=$('#detailModal');
+  dlg.querySelectorAll('[id^="pv-"]').forEach(x=>x.hidden=true);
+  dlg.querySelector('#pv-'+vk).hidden=false;
+  const bar=$('#lockBar'); bar.hidden=false;
+  bar.textContent=`🔒 ${t('lockedTo')} ${card.id}@${vk} · sha256:${hash}`;
+}
+
+async function renderHandoff(){
+  const box=$('#handoffResult');
+  const r=await verifyReceipt($('#handoffInput').value);
+  if(!r.ok){ box.hidden=false; box.innerHTML=`<div class="receipt bad">✗ ${t('handoffBad')}（sig:${r.sigOk} hash:${r.hashOk} snapshot:${!!r.text}）</div>`; return; }
+  const card=r.card, base=card&&card.dr==='rtl'?'rtl':'ltr';
+  box.hidden=false;
+  box.innerHTML=`<div class="receipt"><span class="ok">✓ ${t('handoffOk')}</span>
+    <div class="kv">
+      <b>${t('colRecord')}</b><span>${r.cardId} @ ${r.ver}</span>
+      <b>${t('seq')}</b><span>${r.seq}</span>
+      <b>${t('time')}</b><span>${r.time}</span>
+      <b>${t('stateThen')}</b><span>${r.stateThen} / <span class="muted">now: ${r.currentState}</span></span>
+      <b>${t('hashNow')}</b><span>${r.rehash}</span>
+      <b>${t('sig')}</b><span class="ok">valid</span>
+    </div>
+    <h4>${t('snapshot')}</h4>
+    <div class="script" dir="${base}">${esc(r.text).replace(/\n/g,'<br>')}</div></div>`;
+}
+
+function renderAll(){ renderShelf(); renderReview(); }
+
+/* ========== 启动：专用读音资料仅在真正开卡时动态加载 ========== */
+$('#openBox').addEventListener('click',async()=>{
+  const btn=$('#openBox'); btn.disabled=true;
+  const mod=await import('./cards.js');           // 唯一的延迟加载点
+  STATE.cards=mod.CARDS;
+  $('#app').hidden=false; $('#loadStatus').textContent=t('loadDone'); btn.textContent=t('loadDone');
+  renderAll();
+  window.__loaded=true;
+});
+$('#tabShelf').addEventListener('click',()=>switchTab('Shelf'));
+$('#tabReview').addEventListener('click',()=>switchTab('Review'));
+$('#tabHandoff').addEventListener('click',()=>switchTab('Handoff'));
+function switchTab(name){
+  for(const n of ['Shelf','Review','Handoff']){
+    $('#view'+n).hidden=n!==name;
+    $('#tab'+n).setAttribute('aria-selected',String(n===name));
+  }
+}
+$('#statusFilter').addEventListener('change',e=>{STATE.filter.status=e.target.value;renderShelf();});
+$('#dirFilter').addEventListener('change',e=>{STATE.filter.dir=e.target.value;renderShelf();});
+$('#resetState').addEventListener('click',()=>{overlay={};ledger=[];store.set(K_STATE,{});store.set(K_LEDGER,[]);renderAll();toast(t('resetDone'));});
+$('#handoffBtn').addEventListener('click',renderHandoff);
+$('#dlgClose').addEventListener('click',()=>$('#detailModal').close());
+applyI18n();
+/* 供自动化测试读取内部状态 */
+window.__pc={getState:()=>STATE,getLedger:()=>ledger,perfText:async(card,vk)=>perfText(card,card[vk]),sha256Hex,verifyReceipt,effectiveState:(c,v)=>effectiveState(c,v)};
+</script>
+</body>
+</html>

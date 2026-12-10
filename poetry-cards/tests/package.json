@@ -1,0 +1,15 @@
+{
+  "name": "poetry-cards-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "社区读诗卡合成审批、领取与接班读稿服务 —— Playwright 端到端核验",
+  "scripts": {
+    "serve": "node server.mjs",
+    "test": "node e2e.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

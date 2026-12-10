@@ -1,0 +1,38 @@
+{
+  "browser": "131.0.6778.33",
+  "steps": [
+    {
+      "at": "2026-12-10T05:14:06.601Z",
+      "name": "01-initial-no-data",
+      "requestsBeforeOpen": [
+        ""
+      ],
+      "shellBytes": 32177,
+      "shellBudgetOk": true
+    },
+    {
+      "at": "2026-12-10T05:14:06.690Z",
+      "name": "02-open-box-lazy-load",
+      "requestsAfterOpen": [
+        "",
+        "cards.js"
+      ],
+      "stats": {
+        "versions": 100,
+        "tone": 8,
+        "rtl": 8,
+        "mix": 8,
+        "states": {
+          "released": 44,
+          "readable": 32,
+          "review": 24
+        },
+        "unverified": 13
+      }
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: PC035 两版裸文应相同\n    at file:///workspace/poetry-cards/tests/e2e.mjs:88:34"
+}

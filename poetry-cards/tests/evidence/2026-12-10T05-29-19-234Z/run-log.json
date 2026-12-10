@@ -1,0 +1,252 @@
+{
+  "browser": "131.0.6778.33",
+  "steps": [
+    {
+      "at": "2026-12-10T05:29:19.871Z",
+      "name": "01-initial-no-data",
+      "requestsBeforeOpen": [
+        ""
+      ],
+      "shellBytes": 32705,
+      "shellBudgetOk": true
+    },
+    {
+      "at": "2026-12-10T05:29:19.960Z",
+      "name": "02-open-box-lazy-load",
+      "requestsAfterOpen": [
+        "",
+        "cards.js"
+      ],
+      "stats": {
+        "versions": 100,
+        "tone": 8,
+        "rtl": 8,
+        "mix": 8,
+        "states": {
+          "released": 44,
+          "readable": 32,
+          "review": 24
+        },
+        "unverified": 13
+      }
+    },
+    {
+      "at": "2026-12-10T05:29:20.036Z",
+      "name": "03-same-text-different-tone",
+      "tone": [
+        {
+          "id": "PC001",
+          "bareEqual": true,
+          "hash1": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "hash2": "5a5cfaed6246802f99ba6f7988458fda1406790c40fed5050d1ddc7ec5bdc995"
+        },
+        {
+          "id": "PC027",
+          "bareEqual": true,
+          "hash1": "e113e8218483e223a37dbfd7c972131122239e93b49aae5288cc3cbaf58ff500",
+          "hash2": "cdbdae1777ed299326e25098d5fbf7d567c1985abcb4c437a25a7167907cba55"
+        },
+        {
+          "id": "PC035",
+          "bareEqual": true,
+          "hash1": "75866c2a0a73e32e41a40e4d3d1d4e04290b88419d595bd01669181aa9131dc0",
+          "hash2": "d5a25a999e36c7b1e30fcf50f588d10a938ad52bba751f158d7f5003500954ff"
+        },
+        {
+          "id": "PC043",
+          "bareEqual": true,
+          "hash1": "ab9ee38c0664b573a294eb2bd14d4839e354d9262760a788aa912979304c4fca",
+          "hash2": "9d34434c0ed16fd15bbe34a5c46062336fbaa4f564ea6e4d594ae5a8028500bd"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:20.436Z",
+      "name": "04-approval-pipeline",
+      "card": "PC004",
+      "finalState": "released"
+    },
+    {
+      "at": "2026-12-10T05:29:20.439Z",
+      "name": "05-unverified-kept-out",
+      "card": "PC003",
+      "ver": "v2",
+      "rare": [
+        "蝤蛴",
+        "qiú qí",
+        false
+      ],
+      "reviewBadges": 13
+    },
+    {
+      "at": "2026-12-10T05:29:20.919Z",
+      "name": "06-lock-mismatch-rejected",
+      "lock1": "🔒 本次预览已锁定 PC001@v1 · sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+      "ledgerBefore": 0,
+      "ledgerAfterMismatch": 0
+    },
+    {
+      "at": "2026-12-10T05:29:21.048Z",
+      "name": "07-lang-switch-lock-kept",
+      "lng": "en",
+      "dir": "ltr",
+      "hashUnchanged": true
+    },
+    {
+      "at": "2026-12-10T05:29:21.175Z",
+      "name": "07-lang-switch-lock-kept",
+      "lng": "ar",
+      "dir": "ltr",
+      "hashUnchanged": true
+    },
+    {
+      "at": "2026-12-10T05:29:21.302Z",
+      "name": "07-lang-switch-lock-kept",
+      "lng": "zh-CN",
+      "dir": "ltr",
+      "hashUnchanged": true
+    },
+    {
+      "at": "2026-12-10T05:29:21.563Z",
+      "name": "08-real-clipboard-clean",
+      "bytes": 196,
+      "coachingLeak": false
+    },
+    {
+      "at": "2026-12-10T05:29:21.583Z",
+      "name": "09-attachment-clean",
+      "file": "PC001-v1.txt",
+      "bytes": 196
+    },
+    {
+      "at": "2026-12-10T05:29:21.585Z",
+      "name": "10-plain-text-image-alt",
+      "alt": "图片说明（纯文本）：PC001 诗卡《春风岸》封面海报，纯色背景上的标题与作者文字排版，不含读音标注、重音断句或练声信息。",
+      "bytes": 171
+    },
+    {
+      "at": "2026-12-10T05:29:22.001Z",
+      "name": "11-directions-rendered",
+      "enDir": "ltr",
+      "arDir": "rtl",
+      "arChildDirs": [
+        "rtl",
+        "rtl"
+      ],
+      "mixChildDirs": [
+        "ltr",
+        "rtl"
+      ],
+      "enSample": "‹Wind› remembers | every name ‖\nthe rive",
+      "arSample": "«خفق» الفؤاد | على مدى النهر ‖\nيا ليل | ",
+      "mixSample": "「窗」对着｜母语的月 ‖\n«نافذة» | تطل على القمر ‖\n文"
+    },
+    {
+      "at": "2026-12-10T05:29:22.437Z",
+      "name": "12-withdraw-one-version",
+      "v1": "released",
+      "v2": "withdrawn",
+      "legacyReceiptKept": true
+    },
+    {
+      "at": "2026-12-10T05:29:23.001Z",
+      "name": "13-six-pickups",
+      "six": [
+        {
+          "seq": 2,
+          "time": "2026-12-10T05:29:22.609Z",
+          "clientMs": 1796880562577,
+          "receiptBytes": 154,
+          "scriptBytes": 196,
+          "hash": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "token": "PCP1|PC001|v1|sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127|2026-12-10T05:29:22.609Z|2|released|9c35a98ca827bc7017159f8f80b3f9bf"
+        },
+        {
+          "seq": 3,
+          "time": "2026-12-10T05:29:22.678Z",
+          "clientMs": 1796880562645,
+          "receiptBytes": 154,
+          "scriptBytes": 196,
+          "hash": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "token": "PCP1|PC001|v1|sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127|2026-12-10T05:29:22.678Z|3|released|169dbddca254d85ea09da4c258fc8168"
+        },
+        {
+          "seq": 4,
+          "time": "2026-12-10T05:29:22.742Z",
+          "clientMs": 1796880562713,
+          "receiptBytes": 154,
+          "scriptBytes": 196,
+          "hash": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "token": "PCP1|PC001|v1|sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127|2026-12-10T05:29:22.742Z|4|released|32ceeb869adc7306215d7846ed3bfe3f"
+        },
+        {
+          "seq": 5,
+          "time": "2026-12-10T05:29:22.812Z",
+          "clientMs": 1796880562777,
+          "receiptBytes": 154,
+          "scriptBytes": 196,
+          "hash": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "token": "PCP1|PC001|v1|sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127|2026-12-10T05:29:22.812Z|5|released|37d62b30be9ca398c3517cef78bfd285"
+        },
+        {
+          "seq": 6,
+          "time": "2026-12-10T05:29:22.876Z",
+          "clientMs": 1796880562844,
+          "receiptBytes": 154,
+          "scriptBytes": 196,
+          "hash": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "token": "PCP1|PC001|v1|sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127|2026-12-10T05:29:22.876Z|6|released|a9a2ba51f3eca08928e93bc9ef297736"
+        },
+        {
+          "seq": 7,
+          "time": "2026-12-10T05:29:22.943Z",
+          "clientMs": 1796880562910,
+          "receiptBytes": 154,
+          "scriptBytes": 196,
+          "hash": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "token": "PCP1|PC001|v1|sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127|2026-12-10T05:29:22.943Z|7|released|df4bbd3479ae10183efe6401ec10b737"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T05:29:23.715Z",
+      "name": "14-handoff-old-receipt-after-withdraw",
+      "ok": true,
+      "currentStateShown": "withdrawn",
+      "freshSession": true
+    },
+    {
+      "at": "2026-12-10T05:29:23.748Z",
+      "name": "15-tampered-receipt-rejected",
+      "ok": false,
+      "sigOk": false
+    },
+    {
+      "at": "2026-12-10T05:29:24.010Z",
+      "name": "16-reset",
+      "overlay": {},
+      "ledger": [],
+      "pc001v2": "released"
+    },
+    {
+      "at": "2026-12-10T05:29:24.018Z",
+      "name": "17-byte-budgets",
+      "indexHtml": 32705,
+      "limitShell": 159744,
+      "shellOk": true,
+      "cardsJs": 47859,
+      "total": 80564,
+      "limitTotal": 655360,
+      "totalOk": true,
+      "bothOpenable": true
+    }
+  ],
+  "consoleErrors": [],
+  "requests": [
+    "",
+    "cards.js",
+    "",
+    "cards.js",
+    ""
+  ]
+}

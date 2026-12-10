@@ -1,0 +1,93 @@
+{
+  "browser": "131.0.6778.33",
+  "steps": [
+    {
+      "at": "2026-12-10T05:14:56.170Z",
+      "name": "01-initial-no-data",
+      "requestsBeforeOpen": [
+        ""
+      ],
+      "shellBytes": 32177,
+      "shellBudgetOk": true
+    },
+    {
+      "at": "2026-12-10T05:14:56.257Z",
+      "name": "02-open-box-lazy-load",
+      "requestsAfterOpen": [
+        "",
+        "cards.js"
+      ],
+      "stats": {
+        "versions": 100,
+        "tone": 8,
+        "rtl": 8,
+        "mix": 8,
+        "states": {
+          "released": 44,
+          "readable": 32,
+          "review": 24
+        },
+        "unverified": 13
+      }
+    },
+    {
+      "at": "2026-12-10T05:14:56.313Z",
+      "name": "03-same-text-different-tone",
+      "tone": [
+        {
+          "id": "PC001",
+          "bareEqual": true,
+          "hash1": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "hash2": "5a5cfaed6246802f99ba6f7988458fda1406790c40fed5050d1ddc7ec5bdc995"
+        },
+        {
+          "id": "PC027",
+          "bareEqual": true,
+          "hash1": "e113e8218483e223a37dbfd7c972131122239e93b49aae5288cc3cbaf58ff500",
+          "hash2": "cdbdae1777ed299326e25098d5fbf7d567c1985abcb4c437a25a7167907cba55"
+        },
+        {
+          "id": "PC035",
+          "bareEqual": true,
+          "hash1": "75866c2a0a73e32e41a40e4d3d1d4e04290b88419d595bd01669181aa9131dc0",
+          "hash2": "d5a25a999e36c7b1e30fcf50f588d10a938ad52bba751f158d7f5003500954ff"
+        },
+        {
+          "id": "PC043",
+          "bareEqual": true,
+          "hash1": "ab9ee38c0664b573a294eb2bd14d4839e354d9262760a788aa912979304c4fca",
+          "hash2": "9d34434c0ed16fd15bbe34a5c46062336fbaa4f564ea6e4d594ae5a8028500bd"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T05:14:56.710Z",
+      "name": "04-approval-pipeline",
+      "card": "PC004",
+      "finalState": "released"
+    },
+    {
+      "at": "2026-12-10T05:14:56.712Z",
+      "name": "05-unverified-kept-out",
+      "card": "PC003",
+      "ver": "v2",
+      "rare": [
+        "蝤蛴",
+        "qiú qí",
+        false
+      ],
+      "reviewBadges": 13
+    },
+    {
+      "at": "2026-12-10T05:14:57.199Z",
+      "name": "06-lock-mismatch-rejected",
+      "lock1": "🔒 本次预览已锁定 PC001@v1 · sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+      "ledgerBefore": 0,
+      "ledgerAfterMismatch": 0
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "error": "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.langs button[data-lang=\"en\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-lang=\"en\" aria-pressed=\"false\">English</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" id=\"detailModal\" aria-label=\"card detail\">…</dialog> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <dialog open=\"\" id=\"detailModal\" aria-label=\"card detail\">…</dialog> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <dialog open=\"\" id=\"detailModal\" aria-label=\"card detail\">…</dialog> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/poetry-cards/tests/e2e.mjs:145:16"
+}

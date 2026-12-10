@@ -1,0 +1,120 @@
+{
+  "browser": "131.0.6778.33",
+  "steps": [
+    {
+      "at": "2026-12-10T05:15:56.377Z",
+      "name": "01-initial-no-data",
+      "requestsBeforeOpen": [
+        ""
+      ],
+      "shellBytes": 32177,
+      "shellBudgetOk": true
+    },
+    {
+      "at": "2026-12-10T05:15:56.477Z",
+      "name": "02-open-box-lazy-load",
+      "requestsAfterOpen": [
+        "",
+        "cards.js"
+      ],
+      "stats": {
+        "versions": 100,
+        "tone": 8,
+        "rtl": 8,
+        "mix": 8,
+        "states": {
+          "released": 44,
+          "readable": 32,
+          "review": 24
+        },
+        "unverified": 13
+      }
+    },
+    {
+      "at": "2026-12-10T05:15:56.547Z",
+      "name": "03-same-text-different-tone",
+      "tone": [
+        {
+          "id": "PC001",
+          "bareEqual": true,
+          "hash1": "cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+          "hash2": "5a5cfaed6246802f99ba6f7988458fda1406790c40fed5050d1ddc7ec5bdc995"
+        },
+        {
+          "id": "PC027",
+          "bareEqual": true,
+          "hash1": "e113e8218483e223a37dbfd7c972131122239e93b49aae5288cc3cbaf58ff500",
+          "hash2": "cdbdae1777ed299326e25098d5fbf7d567c1985abcb4c437a25a7167907cba55"
+        },
+        {
+          "id": "PC035",
+          "bareEqual": true,
+          "hash1": "75866c2a0a73e32e41a40e4d3d1d4e04290b88419d595bd01669181aa9131dc0",
+          "hash2": "d5a25a999e36c7b1e30fcf50f588d10a938ad52bba751f158d7f5003500954ff"
+        },
+        {
+          "id": "PC043",
+          "bareEqual": true,
+          "hash1": "ab9ee38c0664b573a294eb2bd14d4839e354d9262760a788aa912979304c4fca",
+          "hash2": "9d34434c0ed16fd15bbe34a5c46062336fbaa4f564ea6e4d594ae5a8028500bd"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T05:15:56.944Z",
+      "name": "04-approval-pipeline",
+      "card": "PC004",
+      "finalState": "released"
+    },
+    {
+      "at": "2026-12-10T05:15:56.947Z",
+      "name": "05-unverified-kept-out",
+      "card": "PC003",
+      "ver": "v2",
+      "rare": [
+        "蝤蛴",
+        "qiú qí",
+        false
+      ],
+      "reviewBadges": 13
+    },
+    {
+      "at": "2026-12-10T05:15:57.430Z",
+      "name": "06-lock-mismatch-rejected",
+      "lock1": "🔒 本次预览已锁定 PC001@v1 · sha256:cc42842b873ee9826e90e9d8f48a6840c472d26e84cdff9c5f6483db0d25f127",
+      "ledgerBefore": 0,
+      "ledgerAfterMismatch": 0
+    },
+    {
+      "at": "2026-12-10T05:15:57.558Z",
+      "name": "07-lang-switch-lock-kept",
+      "lng": "en",
+      "dir": "ltr",
+      "hashUnchanged": true
+    },
+    {
+      "at": "2026-12-10T05:15:57.685Z",
+      "name": "07-lang-switch-lock-kept",
+      "lng": "ar",
+      "dir": "ltr",
+      "hashUnchanged": true
+    },
+    {
+      "at": "2026-12-10T05:15:57.810Z",
+      "name": "07-lang-switch-lock-kept",
+      "lng": "zh-CN",
+      "dir": "ltr",
+      "hashUnchanged": true
+    },
+    {
+      "at": "2026-12-10T05:15:58.097Z",
+      "name": "08-real-clipboard-clean",
+      "bytes": 196,
+      "coachingLeak": false
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "error": "page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at /workspace/poetry-cards/tests/e2e.mjs:171:14"
+}
